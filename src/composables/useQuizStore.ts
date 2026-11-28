@@ -35,6 +35,11 @@ export const useQuizStore = defineStore('quiz', () => {
     }
   }
 
+  function resetQuiz (): void {
+    questions.value = []
+    currentQuestionIndex.value = 0
+  }
+
   return {
     questions,
     currentQuestionIndex,
@@ -43,5 +48,6 @@ export const useQuizStore = defineStore('quiz', () => {
     setQuestions,
     setQuestionResult,
     nextQuestion,
+    resetQuiz,
   }
 })

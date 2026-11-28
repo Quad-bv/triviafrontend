@@ -8,7 +8,7 @@ describe('useQuizApp', () => {
     const { state } = useQuizApp()
 
     // Assert
-    expect(state.value).toBe(QuizState.Start)
+    expect(state.value).toBe(QuizState.START)
   })
 
   it('starts quiz', () => {
@@ -19,7 +19,7 @@ describe('useQuizApp', () => {
     startQuiz()
 
     // Assert
-    expect(state.value).toBe(QuizState.Quiz)
+    expect(state.value).toBe(QuizState.QUIZ)
   })
 
   it('shows results', () => {
@@ -30,7 +30,7 @@ describe('useQuizApp', () => {
     showResults()
 
     // Assert
-    expect(state.value).toBe(QuizState.Results)
+    expect(state.value).toBe(QuizState.RESULTS)
   })
 
   it('resets to start state', () => {
@@ -42,7 +42,7 @@ describe('useQuizApp', () => {
     resetQuiz()
 
     // Assert
-    expect(state.value).toBe(QuizState.Start)
+    expect(state.value).toBe(QuizState.START)
   })
 
   it('creates independent state for each instance', () => {
@@ -54,7 +54,7 @@ describe('useQuizApp', () => {
     first.startQuiz()
 
     // Assert
-    expect(first.state.value).toBe(QuizState.Quiz)
-    expect(second.state.value).toBe(QuizState.Start)
+    expect(first.state.value).toBe(QuizState.QUIZ)
+    expect(second.state.value).toBe(QuizState.START)
   })
 })

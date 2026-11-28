@@ -13,16 +13,16 @@ export default class QuestionsService implements IQuestionsService {
 
     params.set('amount', String(request.amount))
 
-    if (request.category !== undefined) {
+    if (request.category != null) {
       params.set('category', String(request.category))
     }
-    if (request.difficulty) {
+    if (request.difficulty != null) {
       params.set('difficulty', request.difficulty)
     }
-    if (request.type) {
+    if (request.type != null) {
       params.set('type', request.type)
     }
-    if (request.token) {
+    if (request.token != null) {
       params.set('token', request.token)
     }
 

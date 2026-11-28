@@ -23,6 +23,10 @@ export function useQuizStart () {
         type: data.type,
       })
 
+      if (questionsResponse.length <= 0) {
+        new Error('Failed to retrieve questions.')
+      }
+
       quiz.setQuestions(mapQuestions(questionsResponse))
     } catch (error_) {
       error.value = error_ instanceof Error

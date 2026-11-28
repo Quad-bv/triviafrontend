@@ -5,7 +5,8 @@ interface AnswerRevealOptions {
   onError: (error: unknown) => void
 }
 
-// Temporary workaround: the current API only checks one answer per request due to time constraints.
+// The API only accepts one answer per verification request currently.
+// When the attempt limit is reached, verify the remaining answers sequentially to determine which one is correct.
 export function useAnswerReveal (options: AnswerRevealOptions) {
   async function revealCorrectAnswer (answers: Answer[]) {
     const remainingAnswers = answers.filter(answer => !answer.guessed)

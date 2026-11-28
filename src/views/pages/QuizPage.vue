@@ -38,9 +38,10 @@
   }>()
 
   const { completeQuestion } = useQuizFlow()
+  const timeBetweenAnswers = 1000
 
   async function onQuestionAnswered (correct: boolean) {
-    await new Promise(resolve => setTimeout(resolve, 1000))
+    await new Promise(resolve => setTimeout(resolve, timeBetweenAnswers))
 
     const isQuizOver = completeQuestion(correct)
 

@@ -2,6 +2,10 @@ export function getProgressPercentage (
   questionNumber: number,
   totalQuestions: number,
 ): number {
+  if (totalQuestions <= 0) {
+    return 0
+  }
+
   return (questionNumber / totalQuestions) * 100
 }
 

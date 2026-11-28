@@ -1,16 +1,16 @@
 <template>
   <QuizStart
-    v-if="state === QuizState.Start"
+    v-if="state === QuizState.START"
     @started="startQuiz"
   />
 
   <QuizPage
-    v-else-if="state === QuizState.Quiz"
+    v-else-if="state === QuizState.QUIZ"
     @finished="showResults"
   />
 
   <QuizResults
-    v-else-if="state === QuizState.Results"
+    v-else-if="state === QuizState.RESULTS"
     @restart="resetQuiz"
   />
 </template>

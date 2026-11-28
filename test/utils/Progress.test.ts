@@ -13,6 +13,7 @@ describe('Progress', () => {
       { questionNumber: 0, totalQuestions: 10, expected: 0 },
       { questionNumber: 3, totalQuestions: 4, expected: 75 },
       { questionNumber: 1, totalQuestions: 3, expected: 100 / 3 },
+      { questionNumber: 10, totalQuestions: 0, expected: 0 },
     ])(
       'returns $expected for question $questionNumber of $totalQuestions',
       ({ questionNumber, totalQuestions, expected }) => {

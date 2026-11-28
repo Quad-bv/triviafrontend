@@ -33,6 +33,6 @@ export default class FetchHttpClient implements IHttpClient {
       )
     }
 
-    return await response.json() as Promise<T>
+    return await response.json() as T
   }
 }
