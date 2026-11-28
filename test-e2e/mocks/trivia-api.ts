@@ -6,6 +6,7 @@ interface MockTriviaApiOptions {
   questions?: QuestionsResponse[]
   correctAnswers?: Record<string, string>
   questionsStatus?: number
+  checkAnswerStatus?: number
 }
 
 const defaultQuestions: QuestionsResponse[] = [
@@ -44,6 +45,7 @@ export async function mockTriviaApi (
   const questions = options.questions ?? defaultQuestions
   const correctAnswers = options.correctAnswers ?? defaultCorrectAnswers
   const questionsStatus = options.questionsStatus ?? 200
+  const checkAnswerStatus = options.checkAnswerStatus ?? 200
 
   await page.route('**/questions**', async route => {
     await route.fulfill({
@@ -58,6 +60,15 @@ export async function mockTriviaApi (
   })
 
   await page.route('**/checkanswers', async route => {
+    if (checkAnswerStatus !== 200) {
+      await route.fulfill({
+        status: checkAnswerStatus,
+        contentType: 'application/json',
+        body: JSON.stringify({ message: 'Internal Server Error' }),
+      })
+      return
+    }
+
     const request = route.request().postDataJSON() as CheckAnswerRequest
     const correctAnswer = correctAnswers[request.verificationToken]
 

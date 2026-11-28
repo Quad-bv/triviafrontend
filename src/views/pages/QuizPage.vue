@@ -22,16 +22,19 @@
 </template>
 
 <script lang="ts" setup>
+  import { storeToRefs } from 'pinia'
   import { useQuizFlow } from '@/composables/useQuizFlow.ts'
   import { useQuizStore } from '@/composables/useQuizStore'
   import MultipleChoiceQuestion from '@/views/components/quiz/MultipleChoiceQuestion.vue'
   import QuizQuestionCard from '@/views/components/quiz/QuizQuestionCard.vue'
 
+  const quizStore = useQuizStore()
+
   const {
     questions,
     currentQuestion,
     currentQuestionNumber,
-  } = useQuizStore()
+  } = storeToRefs(quizStore)
 
   const emit = defineEmits<{
     finished: []

@@ -124,6 +124,22 @@ describe('useQuizStart', () => {
       expect(result.loading.value).toBe(false)
     })
 
+    it('sets an error when the service returns no questions', async () => {
+      // Arrange
+      getQuestions.mockResolvedValue([])
+      const result = mountComposable()
+
+      // Act
+      await result.startQuiz(startData)
+
+      // Assert
+      expect(result.error.value).toEqual(
+        new Error('Failed to retrieve questions.'),
+      )
+      expect(quiz.questions).toEqual([])
+      expect(result.loading.value).toBe(false)
+    })
+
     it('sets the error when the request fails', async () => {
       // Arrange
       const requestError = new Error('Request failed')
@@ -173,7 +189,16 @@ describe('useQuizStart', () => {
       // Arrange
       getQuestions
         .mockRejectedValueOnce(new Error('Request failed'))
-        .mockResolvedValueOnce([])
+        .mockResolvedValueOnce([
+          {
+            type: 'multiple',
+            difficulty: 'easy',
+            category: 'Geography',
+            question: 'What is the capital of France?',
+            answers: ['Paris', 'London', 'Berlin', 'Rome'],
+            verificationToken: 'test-token',
+          },
+        ])
 
       const result = mountComposable()
 
