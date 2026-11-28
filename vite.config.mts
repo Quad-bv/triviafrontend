@@ -55,6 +55,7 @@ export default defineConfig(({ mode }) => ({
   },
   test: {
     environment: 'jsdom',
+    include: ['test/**/*.test.ts'],
     server: {
       deps: {
         inline: ['vuetify'],
