@@ -10,7 +10,7 @@ describe('FetchHttpClient', () => {
     vi.stubEnv('VITE_API_PATH', '/api')
 
     const { default: FetchHttpClient } = await import(
-      '../../src/services/FetchHttpClient'
+      '../../src/services/FetchHttpClient',
     )
 
     client = new FetchHttpClient()
@@ -104,7 +104,7 @@ describe('FetchHttpClient', () => {
     vi.resetModules()
 
     const { default: FetchHttpClient } = await import(
-      '../../src/services/FetchHttpClient'
+      '../../src/services/FetchHttpClient',
     )
     const clientWithoutApiPath = new FetchHttpClient()
 
