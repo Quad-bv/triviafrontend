@@ -152,4 +152,21 @@ describe('useQuizStore', () => {
       expect(quiz.currentQuestion).toBeNull()
     })
   })
+
+  describe('resetQuiz', () => {
+    it('clears the questions and resets the current question index', () => {
+      // Arrange
+      quiz.setQuestions(questions)
+      quiz.nextQuestion()
+
+      // Act
+      quiz.resetQuiz()
+
+      // Assert
+      expect(quiz.questions).toEqual([])
+      expect(quiz.currentQuestionIndex).toBe(0)
+      expect(quiz.currentQuestion).toBeNull()
+      expect(quiz.currentQuestionNumber).toBe(1)
+    })
+  })
 })

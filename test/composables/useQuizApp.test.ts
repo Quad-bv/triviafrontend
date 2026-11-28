@@ -1,17 +1,22 @@
-import { describe, expect, it } from 'vitest'
+import { createPinia, setActivePinia } from 'pinia'
+import { beforeEach, describe, expect, it } from 'vitest'
 import { useQuizApp } from '../../src/composables/useQuizApp'
 import { QuizState } from '../../src/models/enums/QuizState'
 
 describe('useQuizApp', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia())
+  })
+
   it('initializes with start state', () => {
-    // Act
+    // Arrange
     const { state } = useQuizApp()
 
     // Assert
     expect(state.value).toBe(QuizState.START)
   })
 
-  it('starts quiz', () => {
+  it('starts the quiz', () => {
     // Arrange
     const { state, startQuiz } = useQuizApp()
 
@@ -22,7 +27,7 @@ describe('useQuizApp', () => {
     expect(state.value).toBe(QuizState.QUIZ)
   })
 
-  it('shows results', () => {
+  it('shows the results', () => {
     // Arrange
     const { state, showResults } = useQuizApp()
 
@@ -33,7 +38,7 @@ describe('useQuizApp', () => {
     expect(state.value).toBe(QuizState.RESULTS)
   })
 
-  it('resets to start state', () => {
+  it('resets the quiz to the start state', () => {
     // Arrange
     const { state, startQuiz, resetQuiz } = useQuizApp()
     startQuiz()
@@ -45,7 +50,7 @@ describe('useQuizApp', () => {
     expect(state.value).toBe(QuizState.START)
   })
 
-  it('creates independent state for each instance', () => {
+  it('creates independent state for each composable instance', () => {
     // Arrange
     const first = useQuizApp()
     const second = useQuizApp()
