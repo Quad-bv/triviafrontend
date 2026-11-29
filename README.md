@@ -12,7 +12,7 @@ The backend gets its questions from the [Open Trivia Database](https://opentdb.c
 - Results screen with the score and a "Play again" button.
 - Error messages when the backend cannot be reached or a check fails.
 
-## Tech stack
+## Tech Stack
 
 | Area | Choice |
 |---|---|
@@ -24,7 +24,7 @@ The backend gets its questions from the [Open Trivia Database](https://opentdb.c
 | Quality | ESLint (`eslint-config-vuetify`), `vue-tsc` type-check |
 | Delivery | Docker (multi-stage, nginx), GitHub Actions |
 
-## Getting started
+## Getting Started
 
 **Requirements:** Node.js 22.12 or newer and a running backend (default `http://localhost:8080/api/v1`).
 
@@ -35,7 +35,7 @@ npm run dev        # http://localhost:3000
 
 Start the backend first (see its README). Its default CORS setting allows any `http://localhost:*` origin, so the dev server and the Docker image can both talk to it.
 
-### Environment variables
+### Environment Variables
 
 Vite reads `.env.development` for `npm run dev` and `.env.production` for `npm run build` (including the Docker build). Only variables starting with `VITE_` reach the browser, so **never put secrets here**: the values end up in the public JavaScript bundle.
 
@@ -99,7 +99,7 @@ test-e2e/        Playwright tests and the mocked backend
 
 **Flow of one answer:** `MultipleChoiceQuestion` calls `useQuizQuestion`, which sends the answer through `IAnswersService`. When the attempt limit is reached, `QuizPage` waits one second and `useQuizFlow` stores the result and moves on. After the last question, `QuizApp` switches to the results screen.
 
-## SOLID in this project
+## SOLID Principles in This Project
 
 | Principle | Where |
 |---|---|
@@ -118,20 +118,21 @@ npm run test:e2e          # Playwright: end-to-end tests
 ```
 
 - **Vitest** covers utils, mappers, composables, services and components. The rules we follow are in [`test/Testing Guidelines.md`](test/Testing%20Guidelines.md): Arrange-Act-Assert, descriptive names, `it.each` for scenarios and as few mocks as possible.
-- **Playwright** runs the real app in Chromium, Firefox and WebKit against a **mocked backend** (`test-e2e/mocks/trivia-api.ts`), so the tests are fast and do not depend on a running server. Scenarios: starting with default and custom settings, correct and wrong answers, advancing and progress, finishing and restarting, and an API error.
+- **Playwright** runs the real app in Chromium, Firefox and WebKit (the engine behind Safari) against a **mocked backend** (`test-e2e/mocks/trivia-api.ts`), so the tests are fast and do not depend on a running server. Scenarios: starting with default and custom settings, correct and wrong answers, advancing and progress, finishing and restarting, and an API error.
 
-## Continuous integration
+## Continuous Integration
 
 | Workflow | Runs |
 |---|---|
 | `node.js.yml` | `npm ci`, ESLint, build (with type-check) and Vitest on Node 22 |
-| `playwright.yml` | Installs the browsers and runs the Playwright tests, then uploads the report |
+| `playwright.yml` | Installs the browsers and runs the Playwright tests, then uploads the report. WebKit is not run in CI (see Known Limitations). |
 
-## Known limitations and future improvements
+## Known Limitations and Future Improvements
 
 - **Revealing the correct answer takes extra requests.** The backend verifies answers statelessly with a signed token and cannot return the correct answer. After a wrong answer, `useAnswerReveal` therefore checks the remaining options one by one (up to N-1 extra requests). A better design is for the backend to accept all options and answer in one request.
 - **Screens are switched with local state, not routes.** Refreshing the page restarts the quiz and the back button leaves the app. The router is set up but only has one route.
 - **Component tests rely on stubs and snapshots.** Real Vuetify mounting would give stronger tests.
+- **WebKit (Safari) is not tested in CI.** The Playwright pipeline does not run the end-to-end tests on WebKit, the engine behind Safari. Safari-specific problems would only show up when the WebKit project is run locally or when the app is tested in Safari by hand.
 - **`FetchHttpClient` reads its configuration at module load** and does not validate it, so a missing `VITE_API_BASE_URL` fails silently at request time. Passing the base URL through the constructor would fix this.
 - **No request timeout or retry.** A slow backend leaves the UI waiting.
 - **Accessibility is basic.** Correct and wrong answers are shown with colour; icons or an `aria-live` message would make that clearer.
