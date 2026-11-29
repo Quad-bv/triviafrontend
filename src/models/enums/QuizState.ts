@@ -1,5 +1,5 @@
 export enum QuizState {
-    Start = 'start',
-    Quiz = 'quiz',
-    Results = 'results',
+  START = 'START',
+  QUIZ = 'QUIZ',
+  RESULTS = 'RESULTS',
 }

@@ -1,53 +1,55 @@
-
 <template>
   <QuizQuestionCard
-      v-if="currentQuestion"
-      color="transparent"
-      variant="flat"
-      class="w-[60%] min-h-[40vh] mx-auto my-auto p-8"
-      :question="currentQuestion.question"
-      :category="currentQuestion.category"
-      :difficulty="currentQuestion.difficulty"
-      :question-number="currentQuestionNumber"
-      :total-questions="questions.length"
+    v-if="currentQuestion"
+    :category="currentQuestion.category"
+    class="w-[60%] min-h-[40vh] mx-auto my-auto p-8"
+    color="transparent"
+    :difficulty="currentQuestion.difficulty"
+    :question="currentQuestion.question"
+    :question-number="currentQuestionNumber"
+    :total-questions="questions.length"
+    variant="flat"
   >
     <MultipleChoiceQuestion
-        :key="currentQuestionNumber"
-        :question="currentQuestion.question"
-        :answers="currentQuestion.answers"
-        :verification-token="currentQuestion.verificationToken"
-        :max-attempts="1"
-        @answered="onQuestionAnswered"
+      :key="currentQuestionNumber"
+      :answers="currentQuestion.answers"
+      :max-attempts="1"
+      :question="currentQuestion.question"
+      :verification-token="currentQuestion.verificationToken"
+      @answered="onQuestionAnswered"
     />
   </QuizQuestionCard>
 </template>
 
-<script setup lang="ts">
-import MultipleChoiceQuestion from '@/views/components/quiz/MultipleChoiceQuestion.vue';
-import QuizQuestionCard from '@/views/components/quiz/QuizQuestionCard.vue';
+<script lang="ts" setup>
+  import { storeToRefs } from 'pinia'
+  import { useQuizFlow } from '@/composables/useQuizFlow.ts'
+  import { useQuizStore } from '@/composables/useQuizStore'
+  import MultipleChoiceQuestion from '@/views/components/quiz/MultipleChoiceQuestion.vue'
+  import QuizQuestionCard from '@/views/components/quiz/QuizQuestionCard.vue'
 
-import { useQuizStore } from '@/composables/useQuizStore';
-import {useQuizFlow} from "@/composables/useQuizFlow.ts";
+  const quizStore = useQuizStore()
 
-const {
-  questions,
-  currentQuestion,
-  currentQuestionNumber,
-} = useQuizStore();
+  const {
+    questions,
+    currentQuestion,
+    currentQuestionNumber,
+  } = storeToRefs(quizStore)
 
-const emit = defineEmits<{
-  finished: [];
-}>();
+  const emit = defineEmits<{
+    finished: []
+  }>()
 
-const { submitQuestionResult } = useQuizFlow();
+  const { completeQuestion } = useQuizFlow()
+  const timeBetweenAnswers = 1000
 
-async function onQuestionAnswered(correct: boolean) {
-  await new Promise(resolve => setTimeout(resolve, 1000));
+  async function onQuestionAnswered (correct: boolean) {
+    await new Promise(resolve => setTimeout(resolve, timeBetweenAnswers))
 
-  const isQuizOver = submitQuestionResult(correct);
+    const isQuizOver = completeQuestion(correct)
 
-  if (isQuizOver) {
-    emit('finished');
+    if (isQuizOver) {
+      emit('finished')
+    }
   }
-}
 </script>

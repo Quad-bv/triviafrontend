@@ -1,25 +1,28 @@
-import { ref } from 'vue';
-import { QuizState } from '@/models/enums/QuizState';
+import { ref } from 'vue'
+import { useQuizStore } from '@/composables/useQuizStore.ts'
+import { QuizState } from '@/models/enums/QuizState'
 
-export function useQuizApp() {
-    const state = ref<QuizState>(QuizState.Start);
+export function useQuizApp () {
+  const quizStore = useQuizStore()
+  const state = ref<QuizState>(QuizState.START)
 
-    function startQuiz() {
-        state.value = QuizState.Quiz;
-    }
+  function startQuiz () {
+    state.value = QuizState.QUIZ
+  }
 
-    function showResults() {
-        state.value = QuizState.Results;
-    }
+  function showResults () {
+    state.value = QuizState.RESULTS
+  }
 
-    function resetQuiz() {
-        state.value = QuizState.Start;
-    }
+  function resetQuiz () {
+    quizStore.resetQuiz()
+    state.value = QuizState.START
+  }
 
-    return {
-        state,
-        startQuiz,
-        showResults,
-        resetQuiz,
-    };
+  return {
+    state,
+    startQuiz,
+    showResults,
+    resetQuiz,
+  }
 }
