@@ -131,8 +131,6 @@ npm run test:e2e          # Playwright: end-to-end tests
 
 - **Revealing the correct answer takes extra requests.** The backend verifies answers statelessly with a signed token and cannot return the correct answer. After a wrong answer, `useAnswerReveal` therefore checks the remaining options one by one (up to N-1 extra requests). A better design is for the backend to accept all options and answer in one request.
 - **Screens are switched with local state, not routes.** Refreshing the page restarts the quiz and the back button leaves the app. The router is set up but only has one route.
-- **Component tests rely on stubs and snapshots.** Real Vuetify mounting would give stronger tests.
 - **WebKit (Safari) is not tested in CI.** The Playwright pipeline does not run the end-to-end tests on WebKit, the engine behind Safari. Safari-specific problems would only show up when the WebKit project is run locally or when the app is tested in Safari by hand.
 - **`FetchHttpClient` reads its configuration at module load** and does not validate it, so a missing `VITE_API_BASE_URL` fails silently at request time. Passing the base URL through the constructor would fix this.
 - **No request timeout or retry.** A slow backend leaves the UI waiting.
-- **Accessibility is basic.** Correct and wrong answers are shown with colour; icons or an `aria-live` message would make that clearer.
